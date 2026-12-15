@@ -1,79 +1,206 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly - Habit Tracker </title>
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Habitly - Daily Habit Tracker</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <!---Header--->
-    <header>
-        <h1>🌱 Habitly </h1>
-        <p>Wednesday , 2 December 2023</p>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="logo">
+            🌱 Habitly
+        </div>
+
+        <div id="currentDate"></div>
 
     </header>
-    
-    <!---Main content--->
+
     <main>
-        <!---summary section--->
-        <section>
-            <h2> Your progress </h2>
-            <div>
-                <h3>
-                    3/5
-                </h3>
-                <p>Best streak</p>
+
+        <!-- Introduction -->
+
+        <section class="intro">
+
+            <h1>Build Better Habits</h1>
+
+            <p>Small steps today, big changes tomorrow.</p>
+
+        </section>
+
+        <!-- Daily Quote -->
+
+        <section class="quote-card">
+
+            <h3>✨ Daily Motivation</h3>
+
+            <p id="quoteText">Loading...</p>
+
+            <span id="quoteAuthor"></span>
+
+        </section>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-cards">
+
+            <article class="stat-card">
+
+                <p>Total Habits</p>
+
+                <h2 id="totalHabits">0</h2>
+
+            </article>
+
+            <article class="stat-card">
+
+                <p>Done Today</p>
+
+                <h2 id="completedHabits">0/0</h2>
+
+            </article>
+
+            <article class="stat-card">
+
+                <p>Remaining</p>
+
+                <h2 id="remainingHabits">0</h2>
+
+            </article>
+
+        </section>
+
+        <!-- Progress Bar -->
+
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <h3>Daily Progress</h3>
+
+                <span id="progressText">0%</span>
 
             </div>
-            <div>
-                <h3>
-                    78%
-                </h3>
-                <p> This week</p>
+
+            <div class="progress-track">
+
+                <div id="progressBar"></div>
+
             </div>
-            <section>
-                <h2>My Daily Habits</h2>
-                
-                <article>
-                    <h3>📚 Reading</h3>
-                    <p>7 Days streak</p>
-                    <button type="button">Complete</button>
-                </article>
 
-                <article>
-                    <h3>💧 Drink Water</h3>
-                    <p>12 Days streak</p>
-                    <button type="button">Complete</button>
-                </article>
+        </section>
 
-                <article>
-                    <h3>🏃 Exercise</h3>
-                    <p>5 Days streak</p>
-                    <button type="button">Complete</button>
-                </article>
+        <!-- Add Habit -->
 
-                <article>
-                    <h3>🧘 Meditation</h3>
-                    <p>9 Days streak</p>
-                    <button type="button">Complete</button>
-                </article>
+        <section class="add-habit-section">
 
-                <article>
-                    <h3>💻 Coding</h3>
-                    <p>15 Days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-            </section>
-        </main>
+            <h2>Add New Habit</h2>
 
-        <!-- FOOTER -->
+            <form id="habitForm">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="habitInput"
+                        placeholder="Enter habit name..."
+                        aria-label="Habit name"
+                        maxlength="60"
+                        autocomplete="off">
+
+                    <button type="submit" class="add-btn">
+                        + Add Habit
+                    </button>
+
+                </div>
+
+                <p class="emoji-label">Choose an emoji:</p>
+
+                <div class="emoji-picker">
+
+                    <button type="button"
+                        class="emoji-btn selected"
+                        aria-pressed="true"
+                        data-emoji="📚">📚</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="💧">💧</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="🏋️">🏋️</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="🧘">🧘</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="💻">💻</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="🏃">🏃</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="🎯">🎯</button>
+
+                    <button type="button"
+                        class="emoji-btn"
+                        aria-pressed="false"
+                        data-emoji="🌱">🌱</button>
+
+                </div>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Dynamic Habit Cards -->
+
+        <section class="habits-section">
+
+            <h2>My Habits</h2>
+
+            <div class="habit-grid" id="habitList"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
     <footer>
-        <p>Built with the CodGen Frontend Internship | codgen.in</p>
+
+        <p>
+            Built with the CodGen Frontend Internship |
+            codgen.in
+        </p>
+
     </footer>
-    
+
     <script src="script.js"></script>
-    
+
 </body>
+
 </html>
