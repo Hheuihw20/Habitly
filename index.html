@@ -38,6 +38,7 @@
 
         </section>
 
+
         <!-- Daily Quote -->
 
         <section class="quote-card">
@@ -50,17 +51,10 @@
 
         </section>
 
+
         <!-- Summary Cards -->
 
         <section class="summary-cards">
-
-            <article class="stat-card">
-
-                <p>Total Habits</p>
-
-                <h2 id="totalHabits">0</h2>
-
-            </article>
 
             <article class="stat-card">
 
@@ -72,15 +66,37 @@
 
             <article class="stat-card">
 
-                <p>Remaining</p>
+                <p>Best Streak</p>
 
-                <h2 id="remainingHabits">0</h2>
+                <h2 id="bestStreak">0 days</h2>
+
+            </article>
+
+            <article class="stat-card">
+
+                <p>This Week</p>
+
+                <h2 id="weeklyCompletion">0%</h2>
 
             </article>
 
         </section>
 
-        <!-- Progress Bar -->
+
+        <!-- Weekly Progress Chart -->
+
+        <section class="weekly-section">
+
+            <h2>Weekly Progress</h2>
+
+            <p>Your habit completion over the last 7 days.</p>
+
+            <div id="weeklyChart" class="weekly-chart"></div>
+
+        </section>
+
+
+        <!-- Daily Progress Bar -->
 
         <section class="progress-section">
 
@@ -100,7 +116,8 @@
 
         </section>
 
-        <!-- Add Habit -->
+
+        <!-- Add New Habit -->
 
         <section class="add-habit-section">
 
@@ -119,10 +136,15 @@
                         autocomplete="off">
 
                     <button type="submit" class="add-btn">
+
                         + Add Habit
+
                     </button>
 
                 </div>
+
+
+                <!-- Emoji Selection -->
 
                 <p class="emoji-label">Choose an emoji:</p>
 
@@ -131,44 +153,71 @@
                     <button type="button"
                         class="emoji-btn selected"
                         aria-pressed="true"
-                        data-emoji="📚">📚</button>
+                        aria-label="Reading"
+                        data-emoji="📚">
+                        📚
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="💧">💧</button>
+                        aria-label="Water"
+                        data-emoji="💧">
+                        💧
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="🏋️">🏋️</button>
+                        aria-label="Exercise"
+                        data-emoji="🏋️">
+                        🏋️
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="🧘">🧘</button>
+                        aria-label="Meditation"
+                        data-emoji="🧘">
+                        🧘
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="💻">💻</button>
+                        aria-label="Coding"
+                        data-emoji="💻">
+                        💻
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="🏃">🏃</button>
+                        aria-label="Running"
+                        data-emoji="🏃">
+                        🏃
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="🎯">🎯</button>
+                        aria-label="Goal"
+                        data-emoji="🎯">
+                        🎯
+                    </button>
 
                     <button type="button"
                         class="emoji-btn"
                         aria-pressed="false"
-                        data-emoji="🌱">🌱</button>
+                        aria-label="Growth"
+                        data-emoji="🌱">
+                        🌱
+                    </button>
 
                 </div>
+
+
+                <!-- Validation Message -->
 
                 <p id="message" role="status"></p>
 
@@ -176,17 +225,56 @@
 
         </section>
 
-        <!-- Dynamic Habit Cards -->
+
+        <!-- My Habits Section -->
 
         <section class="habits-section">
 
             <h2>My Habits</h2>
+
+
+            <!-- Habit Filter Buttons -->
+
+            <div class="filter-buttons">
+
+                <button type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+
+                    All
+
+                </button>
+
+                <button type="button"
+                    class="filter-btn"
+                    data-filter="done"
+                    aria-pressed="false">
+
+                    Done today
+
+                </button>
+
+                <button type="button"
+                    class="filter-btn"
+                    data-filter="pending"
+                    aria-pressed="false">
+
+                    Pending
+
+                </button>
+
+            </div>
+
+
+            <!-- JavaScript Generated Habit Cards -->
 
             <div class="habit-grid" id="habitList"></div>
 
         </section>
 
     </main>
+
 
     <!-- Footer -->
 
@@ -198,6 +286,9 @@
         </p>
 
     </footer>
+
+
+    <!-- JavaScript Connection -->
 
     <script src="script.js"></script>
 

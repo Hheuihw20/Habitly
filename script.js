@@ -54,11 +54,7 @@ const habitInput = document.getElementById("habitInput");
 
 const message = document.getElementById("message");
 
-const totalHabits = document.getElementById("totalHabits");
-
 const completedHabits = document.getElementById("completedHabits");
-
-const remainingHabits = document.getElementById("remainingHabits");
 
 const progressBar = document.getElementById("progressBar");
 
@@ -73,8 +69,13 @@ const quoteAuthor = document.getElementById("quoteAuthor");
 const currentDate = document.getElementById("currentDate");
 
 let selectedEmoji = "📚";
+let currentFilter = "all";
 
 const STORAGE_KEY = "habitly_habits";
+
+
+
+
 
 
 
@@ -188,30 +189,7 @@ function saveHabits() {
 
 }
 
-
-
-// 6. Get Today's Local Date
-
-
-function getToday() {
-
-    const date = new Date();
-
-    const year = date.getFullYear();
-
-    const month = String(date.getMonth() + 1)
-        .padStart(2, "0");
-
-    const day = String(date.getDate())
-        .padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-
-}
-
-
-
-// 7. Display Current Date
+// 6. Display Current Date
 
 
 function displayDate() {
@@ -251,6 +229,14 @@ function isCompletedToday(habit) {
 
 
 function createHabitCard(habit) {
+
+    const streakBadge = document.createElement("p");
+
+    streakBadge.className = "streak-badge";
+
+    const streak = calculateStreak(habit.completedDates);
+
+    streakBadge.textContent = `🔥 ${streak} day streak`;
 
     const completed = isCompletedToday(habit);
 
@@ -355,7 +341,7 @@ function createHabitCard(habit) {
 
     actions.append(completeButton, deleteButton);
 
-    card.append(emoji, name, status, actions);
+    card.append(emoji, name, status, streakBadge, actions);
 
     return card;
 
@@ -370,29 +356,23 @@ function renderHabits(habitData) {
 
     habitList.innerHTML = "";
 
+    const filteredHabits = getFilteredHabits(habitData);
 
-    // Empty State
+    if (filteredHabits.length === 0) {
 
-    if (habitData.length === 0) {
+        const emptyState = document.createElement("div");
 
-        habitList.innerHTML = `
+        emptyState.className = "empty-state";
 
-            <div class="empty-state">
+        emptyState.textContent = habitData.length === 0
+            ? "No habits yet. Add your first habit!"
+            : "No habits match this filter.";
 
-                <h3>🌱 No habits yet!</h3>
-
-                <p>
-                    Add your first habit and start
-                    building a better routine.
-                </p>
-
-            </div>
-
-        `;
+        habitList.appendChild(emptyState);
 
     } else {
 
-        habitData.forEach(function (habit) {
+        filteredHabits.forEach(habit => {
 
             const card = createHabitCard(habit);
 
@@ -403,7 +383,7 @@ function renderHabits(habitData) {
     }
 
     updateSummary();
-
+    renderWeeklyChart();
 }
 
 
@@ -666,37 +646,24 @@ function updateSummary() {
 
     const total = habits.length;
 
-
-    const completed = habits.filter(function (habit) {
-
-        return isCompletedToday(habit);
-
-    }).length;
-
-
-    const remaining = total - completed;
-
+    const completed = habits.filter(habit =>
+        isCompletedToday(habit)
+    ).length;
 
     const percentage = total === 0
-
         ? 0
-
         : Math.round((completed / total) * 100);
 
+    document.getElementById("completedHabits")
+        .textContent = `${completed}/${total}`;
 
-    totalHabits.textContent = total;
+    document.getElementById("bestStreak")
+        .textContent = `${getBestStreak()} days`;
 
-
-    completedHabits.textContent =
-
-        `${completed}/${total}`;
-
-
-    remainingHabits.textContent = remaining;
-
+    document.getElementById("weeklyCompletion")
+        .textContent = `${getWeeklyCompletion()}%`;
 
     progressText.textContent = `${percentage}%`;
-
 
     progressBar.style.width = `${percentage}%`;
 
@@ -820,11 +787,224 @@ function initializeApp() {
 }
 
 
-initializeApp();
 
 
 // Refresh daily status if the date changes
 // while the website is open.
+
+
+
+
+function getDateString(daysAgo = 0) {
+
+    const date = new Date();
+
+    date.setDate(date.getDate() - daysAgo);
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1)
+        .padStart(2, "0");
+
+    const day = String(date.getDate())
+        .padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function calculateStreak(completedDates) {
+
+    let streak = 0;
+
+    let daysAgo = 0;
+
+    if (!completedDates.includes(getDateString(0))) {
+        daysAgo = 1;
+    }
+
+    while (
+        completedDates.includes(getDateString(daysAgo))
+    ) {
+
+        streak++;
+
+        daysAgo++;
+
+    }
+
+
+    return streak;
+}
+
+function getToday() {
+    return getDateString(0);
+}
+
+
+console.log(calculateStreak(testDates));
+
+function getFilteredHabits(habitData) {
+
+    if (currentFilter === "done") {
+
+        return habitData.filter(habit =>
+            isCompletedToday(habit)
+        );
+
+    }
+
+    if (currentFilter === "pending") {
+
+        return habitData.filter(habit =>
+            !isCompletedToday(habit)
+        );
+
+    }
+
+    return habitData;
+}
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentFilter = button.dataset.filter;
+
+        filterButtons.forEach(item => {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        renderHabits(habits);
+
+    });
+
+});
+
+function getDailyPercentage(date) {
+
+    if (habits.length === 0) {
+        return 0;
+    }
+
+    const completed = habits.filter(habit =>
+        habit.completedDates.includes(date)
+    ).length;
+
+    return (completed / habits.length) * 100;
+}
+function getWeeklyData() {
+
+    const weeklyData = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = getDateString(i);
+
+        const day = new Date();
+
+        day.setDate(day.getDate() - i);
+
+        const dayName = day.toLocaleDateString(
+            "en-IN",
+            { weekday: "short" }
+        );
+
+        weeklyData.push({
+
+            date: date,
+
+            day: dayName,
+
+            percentage: getDailyPercentage(date),
+
+            isToday: i === 0
+
+        });
+
+    }
+
+    return weeklyData;
+}
+function renderWeeklyChart() {
+
+    const weeklyChart =
+        document.getElementById("weeklyChart");
+
+    const weeklyData = getWeeklyData();
+
+    weeklyChart.innerHTML = "";
+
+    weeklyData.forEach(day => {
+
+        const column = document.createElement("div");
+
+        column.className = "chart-column";
+
+        column.innerHTML = `
+
+            <span class="chart-percentage">
+                ${Math.round(day.percentage)}%
+            </span>
+
+            <div class="bar-track">
+
+                <div class="chart-bar
+                    ${day.isToday ? "today" : ""}"
+
+                    style="height: ${day.percentage}%">
+
+                </div>
+
+            </div>
+
+            <span class="chart-label">
+                ${day.day}
+            </span>
+
+        `;
+
+        weeklyChart.appendChild(column);
+
+    });
+
+}
+
+function getBestStreak() {
+
+    return habits.reduce((best, habit) => {
+
+        const streak = calculateStreak(
+            habit.completedDates
+        );
+
+        return Math.max(best, streak);
+
+    }, 0);
+
+}
+
+function getWeeklyCompletion() {
+
+    const weeklyData = getWeeklyData();
+
+    const totalPercentage = weeklyData.reduce(
+        (sum, day) => sum + day.percentage,
+        0
+    );
+
+    return Math.round(totalPercentage / 7);
+}
+
+// Initialize Application
+
+initializeApp();
+
+
+// Automatically refresh when the date changes
 
 let displayedDay = getToday();
 
